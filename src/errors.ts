@@ -3,9 +3,9 @@ import type { ZodError, ZodIssue } from "zod";
 /** Stable error codes the frontend translates. */
 export function errorCode(issue: ZodIssue): string {
   switch (issue.code) {
-    case "invalid_string":
+    case "invalid_format":
       return "INVALID_FORMAT";
-    case "invalid_enum_value":
+    case "invalid_value":
       return "INVALID_CHOICE";
     case "too_small":
       return "TOO_SHORT";
@@ -19,7 +19,7 @@ export function errorCode(issue: ZodIssue): string {
 /** First message per field, keyed by dotted path. */
 export function toFieldErrors(err: ZodError): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const issue of err.errors) {
+  for (const issue of err.issues) {
     const key = issue.path.join(".") || "_";
     out[key] ??= issue.message;
   }
