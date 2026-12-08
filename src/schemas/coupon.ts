@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const CouponSchema = z
-  .string({ errorMap: () => ({ message: "Coupon codes are 8 capital letters" }) })
+  .string({ error: () => "Coupon codes are 8 capital letters" })
   .regex(/^[A-Z]{8}$/);
 
 export function checkCoupon(input: unknown): { ok: boolean; message?: string } {
