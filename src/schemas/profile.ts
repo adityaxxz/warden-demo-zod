@@ -7,7 +7,7 @@ export const AddressSchema = z.object({
 
 export const ProfileSchema = z.object({
   displayName: z.string().min(1),
-  age: z.number({ invalid_type_error: "Age must be a number" }).int().min(13),
+  age: z.int().min(13),
   address: AddressSchema,
 });
 
