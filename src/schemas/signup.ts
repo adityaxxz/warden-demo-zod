@@ -3,8 +3,12 @@ import { z } from "zod";
 import { toFieldErrors } from "../errors";
 
 export const SignupSchema = z.object({
-  name: z.string({ required_error: "Name is required" }).min(2, { message: "Name is too short" }),
-  email: z.string().email(),
+  name: z.string({
+      error: (issue) => issue.input === undefined ? "Name is required" : undefined
+}).min(2, {
+      error: "Name is too short"
+}),
+  email: z.email(),
   plan: z.enum(["free", "pro"]),
 });
 
