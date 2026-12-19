@@ -15,7 +15,7 @@ export function summarizeImport(rows: unknown[]): ImportSummary {
       summary.accepted += 1;
     } else {
       summary.rejected += 1;
-      summary.problems += result.error.errors.length;
+      summary.problems += result.error.issues.length;
     }
   }
   return summary;

@@ -2,8 +2,8 @@ import { z } from "zod";
 
 // Values arrive as strings from the environment and are converted after validation.
 export const ConfigSchema = z.object({
-  retries: z.string().regex(/^\d+$/).transform(Number).default("3"),
-  timeoutMs: z.string().regex(/^\d+$/).transform(Number).default("5000"),
+  retries: z.string().regex(/^\d+$/).transform(Number).prefault("3"),
+  timeoutMs: z.string().regex(/^\d+$/).transform(Number).prefault("5000"),
   logLevel: z.enum(["debug", "info", "warn"]).default("info"),
 });
 
